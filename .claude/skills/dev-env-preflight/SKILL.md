@@ -30,9 +30,10 @@ Run these in order. If a check fails, still run the later checks that don't depe
    - `GIT_TERMINAL_PROMPT=0 git ls-remote --heads origin` to test credentials against the real remote. The environment variable makes git fail instead of hanging on a password prompt.
    - If not in a repository, mark this check SKIPPED and say why. If there is no `origin` remote, report that instead of failing.
 6. **uv installed:** `uv --version`
-7. **Managed Python 3.14.x:** `uv python list --only-installed --managed-python 3.14`
+7. **Managed Python 3.14.x:** `uv python list --only-installed --python-preference only-managed 3.14`
+   - Use `--python-preference only-managed` rather than `--managed-python`. If the user has `UV_PYTHON_PREFERENCE` set, uv rejects `--managed-python` ("cannot be used with `--python-preference`"), but an explicit `--python-preference` flag overrides the environment variable, so these commands work whether or not it is set.
    - PASS if at least one 3.14.x entry is listed. Report the exact version(s).
-   - If the output is empty, also run `uv python list --only-installed 3.14`. If that shows a 3.14.x entry that is not uv-managed (for example one from the OS or another tool), report FAIL with the detail "3.14 found, but not uv-managed". If it is also empty, report FAIL with the detail "no 3.14 installed".
+   - If the output is empty, also run `uv python list --only-installed --python-preference system 3.14`, which lists both uv-managed and other installations regardless of `UV_PYTHON_PREFERENCE`. If that shows a 3.14.x entry that is not uv-managed (for example one from the OS or another tool), report FAIL with the detail "3.14 found, but not uv-managed". If it is also empty, report FAIL with the detail "no 3.14 installed".
 
 ## Report format
 
