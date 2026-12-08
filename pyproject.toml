@@ -37,4 +37,4 @@ fixable = ["ALL"]
 unfixable = ["F401"]
 
 [tool.pytest.ini_options]
-addopts = "--verbose --cov=mini_todolist"
+addopts = "--verbose --cov=mini_todolist --cov-report=term-missing"
