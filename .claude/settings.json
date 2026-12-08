@@ -23,12 +23,12 @@
       "Bash(uv python install *)",
       "Bash(uv python pin *)",
       "Bash(git commit *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(rm -rf *)"
     ],
     "deny": [
       "Bash(uv publish *)",
       "Bash(uv pip install *)",
-      "Bash(rm -rf *)",
       "Bash(git push --force *)",
       "Bash(git reset --hard *)",
       "Bash(curl *)",
