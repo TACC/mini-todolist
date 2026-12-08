@@ -28,12 +28,12 @@ dev = [
 ]
 
 [tool.ruff]
-exclude = [".git", ".ruff_cache", ".pytest_cache", ".vscode"]
-line-length = 300
+# target-version inferred from [project].requires-python
+extend-exclude = [".vscode"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I"]
-fixable = ["ALL"]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
 unfixable = ["F401"]
 
 [tool.pytest.ini_options]
