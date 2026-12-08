@@ -30,9 +30,23 @@ cd mini-todolist
 uv sync    # creates .venv and installs the package plus dev tools (pytest, ruff)
 ```
 
+### Project layout
+
+```text
+src/mini_todolist/
+  models.py    # Todo dataclass, constants, TodoError, pure helpers (validation, ids, sorting); no I/O
+  storage.py   # CSV load/save (atomic writes) and file locking
+  cli.py       # argparse parser, command handlers, table formatting, main()
+tests/
+  conftest.py  # shared fixtures
+  test_models.py, test_storage.py, test_cli.py   # one test file per module
+```
+
+Dependencies point one way: `cli` → `storage` → `models`.
+
 ### Testing
 
-Tests live in `tests/` and run with pytest:
+Tests live in `tests/` (one file per module) and run with pytest:
 
 ```sh
 uv run pytest                                      # run the whole suite

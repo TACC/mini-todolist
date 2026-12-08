@@ -14,7 +14,7 @@ dependencies = []
 Repository = "https://github.com/eriksf/mini-todolist"
 
 [project.scripts]
-mini-todolist = "mini_todolist:main"
+mini-todolist = "mini_todolist.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
@@ -38,3 +38,6 @@ unfixable = ["F401"]
 
 [tool.pytest.ini_options]
 addopts = "--verbose --cov=mini_todolist --cov-report=term-missing"
+
+[tool.coverage.run]
+patch = ["subprocess"]
