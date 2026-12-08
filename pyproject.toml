@@ -1,13 +1,17 @@
 [project]
 name = "mini-todolist"
 version = "0.1.0"
-description = "Add your description here"
+description = "A minimal todo list command-line tool"
 readme = "README.md"
 authors = [
     { name = "Erik Ferlanti", email = "eferlanti@tacc.utexas.edu" }
 ]
 requires-python = ">=3.14"
+license = "BSD-3-Clause"
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/eriksf/mini-todolist"
 
 [project.scripts]
 mini-todolist = "mini_todolist:main"
@@ -19,5 +23,18 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
 ]
+
+[tool.ruff]
+exclude = [".git", ".ruff_cache", ".pytest_cache", ".vscode"]
+line-length = 300
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+fixable = ["ALL"]
+unfixable = ["F401"]
+
+[tool.pytest.ini_options]
+addopts = "--verbose --cov=mini_todolist"
