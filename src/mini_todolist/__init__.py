@@ -84,10 +84,7 @@ def format_table(todos: list[Todo]) -> str:
 
     def line(cells: tuple[str, ...]) -> str:
         # Right-align the ID column; left-align everything else.
-        parts = [
-            cell.rjust(w) if i == 0 else cell.ljust(w)
-            for i, (cell, w) in enumerate(zip(cells, widths))
-        ]
+        parts = [cell.rjust(w) if i == 0 else cell.ljust(w) for i, (cell, w) in enumerate(zip(cells, widths))]
         return "  ".join(parts).rstrip()
 
     separator = "  ".join("-" * w for w in widths)
@@ -121,9 +118,7 @@ def cmd_reopen(args: argparse.Namespace) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        prog="mini-todolist", description="A minimal todo list."
-    )
+    parser = argparse.ArgumentParser(prog="mini-todolist", description="A minimal todo list.")
     parser.add_argument(
         "--path",
         type=Path,
@@ -134,9 +129,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_add = sub.add_parser("add", help="add a new todo")
     p_add.add_argument("description", help="what needs doing")
-    p_add.add_argument(
-        "-p", "--priority", choices=PRIORITIES, default="low", help="default: low"
-    )
+    p_add.add_argument("-p", "--priority", choices=PRIORITIES, default="low", help="default: low")
     p_add.set_defaults(func=cmd_add)
 
     p_list = sub.add_parser("list", help="list todos by descending priority")
