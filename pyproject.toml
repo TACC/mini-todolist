@@ -11,7 +11,7 @@ license = "BSD-3-Clause"
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/eriksf/mini-todolist"
+Repository = "https://github.com/TACC/mini-todolist"
 
 [project.scripts]
 mini-todolist = "mini_todolist:main"
